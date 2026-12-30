@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFE6CC">
+<meta name="description" content="찰떡 팡팡 — 같은 과일을 합쳐 수박을 만드는 한 손 합체 퍼즐 게임. 끝없는 스테이지와 이어하기로 무한 도전! 로그인 없음, 광고 없음, 오프라인 플레이.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="찰떡 팡팡">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+<title>찰떡 팡팡</title>
+<style>:root{--ink:#3b2a20;--ink2:#6b4e3a;--muted:#a8815c;--accent:#ff7a2f;--accent-deep:#e8590c;--pink:#ff4d6d;--gold:#ffb800;--green:#22a055;--line-warm:#ffd9a6}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;padding:0;overflow:hidden}html{-webkit-text-size-adjust:100%}body{color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation;background:radial-gradient(circle at 18% 6%,#fff9e8 0%,#fff9e800 46%),radial-gradient(circle at 86% 96%,#ffd3e0 0%,#ffd3e000 48%),linear-gradient(#ffefd2 0%,#ffe2cd 50%,#ffd5df 100%);font-family:Pretendard,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Noto Sans CJK KR,Malgun Gothic,sans-serif}[hidden]{display:none!important}#app{flex-direction:column;width:100%;height:100dvh;max-height:100dvh;display:flex;position:relative;overflow:hidden}#hud{padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 6px;flex:none;align-items:center;gap:6px;display:flex}.stat{background:#ffffffc7;border-radius:14px;flex-direction:column;min-width:0;padding:4px 10px 5px;line-height:1.05;display:flex;box-shadow:0 2px #d2965a47,inset 0 0 0 1.5px #ffffffe6}.stat .k{letter-spacing:.08em;color:#c08a55;font-size:9.5px;font-weight:800}.stat .v{letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent-deep);font-size:21px;font-weight:900;line-height:1.15}.stat.best .v{color:#8a6a4a;font-size:15.5px}.stage-pill{background:linear-gradient(#ffe9c7 0%,#ffd7a8 100%);border-radius:14px;flex-direction:column;flex:none;align-items:center;gap:4px;min-width:52px;padding:5px 7px 6px;display:flex;box-shadow:0 2px #d2965a59,inset 0 0 0 1.5px #ffffffd9}.stage-pill .k{letter-spacing:.04em;color:#b0531a;white-space:nowrap;font-size:9.5px;font-weight:900;line-height:1}.stage-pill .k b{color:var(--accent-deep);font-variant-numeric:tabular-nums;font-size:13px}.stage-pill .bar{background:#ffffffd9;border-radius:3px;width:44px;height:5px;overflow:hidden;box-shadow:inset 0 0 0 1px #c8783c40}.stage-pill .bar i{background:linear-gradient(90deg,#ffb800,#ff6b35);border-radius:3px;width:0%;height:100%;transition:width .25s ease-out;display:block}.stage-pill.bump{animation:.5s ease-out stageBump}@keyframes stageBump{0%{transform:scale(1)}35%{transform:scale(1.2)}to{transform:scale(1)}}.next{flex-direction:column;align-items:center;margin-left:auto;line-height:1;display:flex}.next .k{color:#c08a55;letter-spacing:.06em;margin-bottom:1px;font-size:9px;font-weight:800}#next-canvas{width:42px;height:42px;display:block}.icon-btn{color:#8a5a36;cursor:pointer;background:#ffffffd1;border:none;border-radius:13px;flex:none;place-items:center;width:38px;height:38px;padding:0;display:grid;box-shadow:0 2px #d2965a4d}.icon-btn:active{box-shadow:none;transform:translateY(2px)}.icon-btn svg{width:20px;height:20px;display:block}#stage{flex:auto;min-height:0;position:relative}#game{touch-action:none;cursor:pointer;width:100%;height:100%;display:block;position:absolute;inset:0}#fever-badge{z-index:6;color:#fff;letter-spacing:.02em;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#ffc21a,#ff7a2f);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:900;position:absolute;top:10px;left:50%;transform:translate(-50%);box-shadow:0 4px 12px #ff8c0073}.overlay{z-index:10;text-align:center;flex-direction:column;justify-content:center;align-items:center;padding:14px 18px;display:flex;position:absolute;inset:0}#start-overlay{background:linear-gradient(#fff5df 0%,#ffdde2 100%);gap:8px}.title-badge{background:var(--accent);color:#fff;letter-spacing:.04em;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:800;display:inline-block;box-shadow:0 3px #c85a1459}#start-overlay h1{letter-spacing:-.045em;background:linear-gradient(#ff9a3d 0%,#ff5a3c 55%,#ff3d6e 100%);color:#0000;filter:drop-shadow(0 3px #fffffff2)drop-shadow(0 7px 14px #ff5a3c38);-webkit-background-clip:text;background-clip:text;margin:2px 0 0;font-size:52px;font-weight:900;line-height:1.04}.tagline{color:var(--ink2);margin:2px 0 0;font-size:14.5px;font-weight:700}.tagline b{color:var(--green)}#start-fruits{width:320px;height:76px;margin:2px 0;display:block}.how{flex-direction:column;gap:6px;display:flex}.how-row{color:var(--ink2);text-align:left;align-items:center;gap:8px;font-size:12.5px;font-weight:700;display:flex}.how-row .dot{color:#d9681a;background:#ffe3c2;border-radius:50%;flex:none;place-items:center;width:18px;height:18px;font-size:10.5px;font-weight:900;display:grid}.start-best{color:#9a7a5e;margin-top:4px;font-size:12.5px;font-weight:700}.start-best b{color:var(--accent-deep);font-size:15px}.big-btn{color:#fff;letter-spacing:-.01em;cursor:pointer;background:linear-gradient(#ffa13f 0%,#ff6b35 100%);border:none;border-radius:20px;flex:none;width:100%;max-width:300px;height:56px;margin-top:6px;font-family:inherit;font-size:19px;font-weight:900;box-shadow:0 5px #d9531e,0 12px 22px #ff6b3552}.big-btn:active{transform:translateY(3px);box-shadow:0 2px #d9531e}#over-overlay{-webkit-backdrop-filter:blur(2px);background:#3c201273}.over-card{background:#fffbf4;border-radius:28px;flex-direction:column;align-items:center;width:100%;max-width:322px;padding:18px 18px 14px;display:flex;box-shadow:0 22px 44px #3c1e0a59,inset 0 0 0 2px #ffe3be}.over-kicker{letter-spacing:.18em;color:var(--accent-deep);font-size:11px;font-weight:900}.over-chips{gap:6px;margin-top:8px;display:flex}.over-chips .chip{color:#9a5a22;font-variant-numeric:tabular-nums;background:#fff1dd;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800;box-shadow:inset 0 0 0 1.5px #ffd9a6}.over-chips .chip b{color:var(--accent-deep);font-weight:900}.over-chips .chip.cont{color:#1e7a44;background:#eef8f0;box-shadow:inset 0 0 0 1.5px #bfe6cc}.over-chips .chip.cont b{color:#1e9e55}.over-score-label{color:#9a7a5e;margin-top:8px;font-size:12px;font-weight:700}.over-score{letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;font-size:46px;font-weight:900;line-height:1.05}.over-compare{color:#8a6a4a;background:#efe7da;border-radius:999px;margin-top:5px;padding:4px 12px;font-size:12.5px;font-weight:800}.over-compare.new{color:#fff;background:linear-gradient(90deg,#ffb800,#ff7a2f);box-shadow:0 3px 10px #ff8a0059}#over-top-wrap{flex-direction:column;align-items:center;gap:2px;margin-top:10px;display:flex}#over-top-canvas{width:64px;height:64px;display:block}.over-top-name{color:var(--ink2);font-size:12px;font-weight:800}.over-stats{grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:10px;display:grid}.over-stats>div{background:#fff1dd;border-radius:14px;flex-direction:column;gap:2px;padding:7px 4px 8px;display:flex}.over-stats span{color:var(--muted);font-size:10.5px;font-weight:700}.over-stats b{color:var(--ink);font-size:13px;font-weight:900}#btn-continue{color:#5a2a00;background:linear-gradient(#ffd84a 0%,#ff9a1f 55%,#ff7a2f 100%);flex-direction:column;justify-content:center;align-items:center;gap:1px;height:62px;margin-top:14px;animation:1.2s ease-in-out infinite continueGlow;display:flex;box-shadow:0 5px #d9651e,0 12px 24px #ff9a1f73}#btn-continue span{letter-spacing:-.01em;font-size:20px;font-weight:900;line-height:1.1}#btn-continue small{opacity:.85;font-size:11px;font-weight:800}#btn-continue:active{transform:translateY(3px);box-shadow:0 2px #d9651e}@keyframes continueGlow{0%,to{box-shadow:0 5px #d9651e,0 12px 24px #ff9a1f73}50%{box-shadow:0 5px #d9651e,0 16px 34px #ffaa1ed9}}#btn-retry{color:#8a5a36;background:#fff1dd;border-radius:16px;max-width:300px;height:46px;margin-top:12px;font-size:15px;box-shadow:0 3px #e8c79e,inset 0 0 0 1.5px #ffd9a6}#btn-retry:active{transform:translateY(2px);box-shadow:0 1px #e8c79e}.ghost-btn{color:#9a6b42;cursor:pointer;text-underline-offset:3px;background:0 0;border:none;margin-top:6px;padding:8px 12px;font-family:inherit;font-size:13px;font-weight:800;text-decoration:underline}#dex-overlay{background:#fff8ee}.dex-head{justify-content:space-between;align-items:center;width:100%;max-width:420px;padding:0 4px;display:flex}.dex-head h2{color:var(--ink);align-items:baseline;margin:0;font-size:20px;font-weight:900;display:flex}#dex-count{color:var(--muted);margin-left:8px;font-size:12px;font-weight:800}#btn-dex-close{color:#b05e1b;cursor:pointer;background:#ffe3c2;border:none;border-radius:50%;width:36px;height:36px;font-family:inherit;font-size:18px;font-weight:900;line-height:1}.dex-grid{grid-template-columns:repeat(2,1fr);gap:8px;width:100%;max-width:420px;margin-top:10px;display:grid}.dex-item{background:#fff;border-radius:18px;align-items:center;gap:8px;padding:6px 10px;display:flex;box-shadow:inset 0 0 0 1.5px #ffe3be}.dex-item canvas{flex:none;width:46px;height:46px}.dex-item .nm{text-align:left;flex-direction:column;line-height:1.25;display:flex}.dex-item .nm b{color:var(--ink);font-size:13.5px;font-weight:900}.dex-item .nm span{color:#c08a55;letter-spacing:.03em;font-size:10.5px;font-weight:800}.dex-item.locked{background:#f6efe4;box-shadow:inset 0 0 0 1.5px #eadbc6}.dex-item.locked .nm b{color:#b9a894}#footer{padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 10px);flex:none;align-items:center;gap:8px;display:flex}.item-btn{color:#7a4a21;cursor:pointer;background:#fff;border:none;border-radius:18px;flex:none;justify-content:center;align-items:center;gap:5px;width:102px;height:52px;padding:0 4px;font-family:inherit;display:flex;box-shadow:0 3px #e8b06a,inset 0 0 0 2px #ffd9a6}.item-btn .ico{color:#e8772e;flex:none;place-items:center;width:22px;height:22px;display:grid}.item-btn .ico svg{width:20px;height:20px;display:block}.item-btn .txt{flex-direction:column;align-items:flex-start;line-height:1.15;display:flex}.item-btn .txt b{letter-spacing:-.01em;font-size:13px;font-weight:900}.item-btn .txt small{color:#d1904f;font-size:9.5px;font-weight:800}.item-btn:active:not(.used){transform:translateY(2px);box-shadow:0 1px #e8b06a,inset 0 0 0 2px #ffd9a6}.item-btn.used{opacity:.42;cursor:default;background:#f7f0e6;box-shadow:inset 0 0 0 2px #e9d8c2}#footer-hint{text-align:center;color:#a8815c;white-space:pre-line;flex:1;font-size:11px;font-weight:700;line-height:1.35}</style>
+  <script type="module" crossorigin src="./assets/index-z1mzX0Fl.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="stat score"><span class="k">SCORE</span><span class="v" id="hud-score">0</span></div>
+    <div class="stat best"><span class="k">BEST</span><span class="v" id="hud-best">0</span></div>
+    <div class="stage-pill" id="stage-pill" aria-label="현재 스테이지">
+      <span class="k">STAGE <b id="stage-num">1</b></span>
+      <span class="bar"><i id="stage-bar"></i></span>
+    </div>
+    <div class="next"><span class="k">NEXT</span><canvas id="next-canvas" width="84" height="84" aria-label="다음 과일"></canvas></div>
+    <button class="icon-btn" id="btn-dex" aria-label="과일 도감" title="과일 도감">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H20v14.5H6.2A2.2 2.2 0 0 0 4 19.7V5.2Z"/>
+        <path d="M4 19.7A2.2 2.2 0 0 1 6.2 17.5H20V21H6.2"/>
+        <path d="M9 7.6h6M9 11h4"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="btn-mute" aria-label="소리 끄기" aria-pressed="false" title="소리">
+      <svg id="ico-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.2v5.6h3.6L12 18.6V5.4L7.6 9.2H4Z"/>
+        <path d="M15.6 8.6a4.8 4.8 0 0 1 0 6.8"/>
+        <path d="M18.4 6a8.6 8.6 0 0 1 0 12"/>
+      </svg>
+      <svg id="ico-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+        <path d="M4 9.2v5.6h3.6L12 18.6V5.4L7.6 9.2H4Z"/>
+        <path d="m16.4 9.4 5 5.2M21.4 9.4l-5 5.2"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" aria-label="찰떡 팡팡 게임판"></canvas>
+    <div id="fever-badge" hidden>FEVER ×2</div>
+
+    <section id="start-overlay" class="overlay" aria-label="시작 화면">
+      <div class="title-badge">한 손 합체 퍼즐</div>
+      <h1>찰떡 팡팡</h1>
+      <p class="tagline">수박을 합쳐도 끝나지 않는 <b>무한 도전</b>!</p>
+      <canvas id="start-fruits" width="640" height="152" aria-hidden="true"></canvas>
+      <div class="how">
+        <div class="how-row"><span class="dot">1</span>좌우로 움직여 손을 떼면 떨어져요</div>
+        <div class="how-row"><span class="dot">2</span>같은 과일이 만나면 짝! 하고 합체</div>
+        <div class="how-row"><span class="dot">3</span>위험선을 넘어도 이어하기로 계속 도전</div>
+      </div>
+      <div class="start-best">최고 점수 <b id="start-best">0</b></div>
+      <button id="btn-start" class="big-btn">시작하기</button>
+    </section>
+
+    <section id="over-overlay" class="overlay" aria-label="게임 결과" hidden>
+      <div class="over-card">
+        <div class="over-kicker">GAME OVER</div>
+        <div class="over-chips">
+          <span class="chip stage">STAGE <b id="over-stage">1</b></span>
+          <span class="chip cont">이어하기 <b id="over-continues">0</b>회</span>
+        </div>
+        <div class="over-score-label">이번 판 점수</div>
+        <div class="over-score" id="over-score">0</div>
+        <div class="over-compare" id="over-compare">신기록 갱신!</div>
+        <div id="over-top-wrap">
+          <canvas id="over-top-canvas" width="128" height="128" aria-hidden="true"></canvas>
+          <div class="over-top-name" id="over-top-name">딸기 (Lv.2)</div>
+        </div>
+        <div class="over-stats">
+          <div><span>최대 콤보</span><b id="over-combo">1 COMBO</b></div>
+          <div><span>합체 횟수</span><b id="over-merges">0회</b></div>
+          <div><span>오늘 최고</span><b id="over-today">0</b></div>
+        </div>
+        <button id="btn-continue" class="big-btn" aria-label="이어하기 — 과일을 터뜨리고 계속 도전"><span>이어하기</span><small>과일을 터뜨리고 계속 도전!</small></button>
+        <button id="btn-retry" class="big-btn">처음부터</button>
+        <button id="btn-over-dex" class="ghost-btn">과일 도감 보기</button>
+      </div>
+    </section>
+
+    <section id="dex-overlay" class="overlay" aria-label="과일 도감" hidden>
+      <div class="dex-head">
+        <h2>과일 도감 <span id="dex-count">발견 0 / 10</span></h2>
+        <button id="btn-dex-close" aria-label="도감 닫기">✕</button>
+      </div>
+      <div id="dex-grid" class="dex-grid"></div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <button id="btn-shake" class="item-btn" aria-label="상자 흔들기 아이템">
+      <span class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12h3.5M17.5 12H21"/>
+          <path d="m6.5 8-4 4 4 4M17.5 8l4 4-4 4"/>
+        </svg>
+      </span>
+      <span class="txt"><b>흔들기</b><small id="shake-left">1회 남음</small></span>
+    </button>
+    <div id="footer-hint">좌우로 끌어서
+손을 떼면 떨어져요</div>
+    <button id="btn-pop" class="item-btn" aria-label="작은 볼 터뜨리기 아이템">
+      <span class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v3.6M12 17.4V21M3 12h3.6M17.4 12H21"/>
+          <path d="m5.6 5.6 2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/>
+        </svg>
+      </span>
+      <span class="txt"><b>터뜨리기</b><small id="pop-left">1회 남음</small></span>
+    </button>
+  </footer>
+</div>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
